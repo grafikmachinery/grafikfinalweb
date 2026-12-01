@@ -1030,6 +1030,45 @@ function App({ initialPath = null }) {
             >Contact Us</a>
           </li>
         </ul>
+
+        <div className="mobile-drawer-socials" aria-label="Social media channels">
+          <a
+            href="https://www.facebook.com/Grafikmachinery"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mobile-drawer-social-link"
+            aria-label="Facebook"
+          >
+            <FacebookIcon size={18} />
+          </a>
+          <a
+            href="https://www.youtube.com/@grafikmachinery"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mobile-drawer-social-link"
+            aria-label="YouTube"
+          >
+            <YoutubeIcon size={18} />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/kanishk-jain-43787236/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mobile-drawer-social-link"
+            aria-label="LinkedIn"
+          >
+            <LinkedinIcon size={18} />
+          </a>
+          <a
+            href="https://wa.me/919811779251"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mobile-drawer-social-link"
+            aria-label="WhatsApp"
+          >
+            <WhatsappIcon size={18} />
+          </a>
+        </div>
       </div>
 
       {/* Fixed Social Media Side Rail (Homepage Only) */}

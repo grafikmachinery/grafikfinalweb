@@ -3142,6 +3142,29 @@ textarea.form-control {
     min-height: 44px;
     font-size: 1.05rem;
   }
+
+  .mobile-drawer-socials {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .mobile-drawer-social-link {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border-light);
+    background: var(--neutral-light);
+    color: var(--primary-navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
 }
 
 @media (max-width: 480px) {
@@ -3192,9 +3215,9 @@ textarea.form-control {
     margin-bottom: 14px;
   }
 
-  /* Sleek single-row 4-column Stats Strip matching desktop */
+  /* Clean 4-row horizontal key-value Stats Card */
   .stat-strip {
-    padding: 16px 8px;
+    padding: 6px 0;
     margin-top: 14px;
     width: calc(100% - 36px);
     border-radius: 12px;
@@ -3202,37 +3225,41 @@ textarea.form-control {
   }
 
   .stat-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    display: flex;
+    flex-direction: column;
     gap: 0;
-    align-items: start;
   }
 
   .stat-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
     min-width: 0;
-    padding: 0 4px;
-    border-right: 1px solid rgba(255, 255, 255, 0.1);
-    border-bottom: none;
+    width: 100%;
+    padding: 12px 18px;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .stat-item:last-child {
-    border-right: none;
+    border-bottom: none;
   }
 
   .stat-number {
-    font-size: 1.25rem;
+    font-size: 1.45rem;
+    margin-bottom: 0;
   }
 
   .stat-accent-line {
-    width: 14px;
-    height: 2px;
-    margin: 4px auto 5px auto;
+    display: none;
   }
 
   .stat-label {
-    font-size: 0.54rem;
-    letter-spacing: 0.03em;
-    line-height: 1.25;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.78);
+    text-align: right;
   }
 
   /* Product & Installation Cards */
@@ -3306,10 +3333,10 @@ textarea.form-control {
 
   .stat-strip {
     width: calc(100% - 32px);
-    padding: 14px 6px;
+    padding: 4px 0;
   }
 
   .stat-number {
-    font-size: 1.12rem;
+    font-size: 1.35rem;
   }
 }
