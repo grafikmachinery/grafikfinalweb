@@ -3065,3 +3065,106 @@ textarea.form-control {
     flex-shrink: 0;
   }
 }
+
+/* ============================================================
+   Mobile Phase 1: Global Foundation, Overflow & Navbar
+   Strictly scoped to mobile breakpoints; desktop unchanged.
+   ============================================================ */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 18px;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .section-header-left {
+    margin-bottom: 32px;
+  }
+
+  h1 {
+    font-size: 2.15rem;
+    letter-spacing: -0.025em;
+  }
+
+  h2 {
+    font-size: 1.65rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+  }
+
+  p {
+    font-size: 0.96rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .btn {
+    padding: 12px 24px;
+    font-size: 0.92rem;
+    min-height: 44px;
+  }
+
+  /* Prevent grid card horizontal overflow on narrow phones */
+  .product-grid,
+  .install-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* Compact mobile navbar & accessible tap targets */
+  .nav-container {
+    height: 64px;
+  }
+
+  .mobile-menu-toggle,
+  .mobile-drawer-close {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-drawer {
+    width: min(82vw, 300px);
+    padding: 20px;
+    gap: 20px;
+    overflow-y: auto;
+  }
+
+  .mobile-nav-links {
+    gap: 8px;
+  }
+
+  .mobile-nav-item-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  h1 {
+    font-size: 1.85rem;
+  }
+
+  h2 {
+    font-size: 1.48rem;
+  }
+}
