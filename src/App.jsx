@@ -1462,7 +1462,7 @@ function App({ initialPath = null }) {
                   <div className="page-breadcrumbs">
                     <a href="/" onClick={(e) => handleNavClick(e, '/')}>Home</a>
                     <ChevronRight size={14} />
-                    <span className="active">Products Range</span>
+                    <span className="active">Products</span>
                   </div>
                 </div>
               </div>
@@ -1979,7 +1979,7 @@ function App({ initialPath = null }) {
             <ul className="footer-links-list">
               <li><a href="/" onClick={(e) => handleNavClick(e, '/')}>Home</a></li>
               <li><a href="/about" onClick={(e) => handleNavClick(e, '/about')}>About Us</a></li>
-              <li><a href="/products" onClick={(e) => handleNavClick(e, '/products')}>Products Range</a></li>
+              <li><a href="/products" onClick={(e) => handleNavClick(e, '/products')}>Products</a></li>
               <li><a href="/gallery" onClick={(e) => handleNavClick(e, '/gallery')}>Photo Gallery</a></li>
               <li><a href="/contact" onClick={(e) => handleNavClick(e, '/contact')}>Contact Us</a></li>
             </ul>
