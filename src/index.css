@@ -3031,8 +3031,7 @@ textarea.form-control {
   .printpack-bar-content {
     align-items: center;
     text-align: center;
-    font-size: 0.76rem;
-    gap: 3px;
+    font-size: 0.72rem;
     width: 100%;
   }
 
@@ -3049,19 +3048,11 @@ textarea.form-control {
   .printpack-bar-mobile-copy {
     display: inline;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .printpack-bar-mobile-line2 {
-    display: block;
-    font-size: 0.74rem;
-    color: rgba(255, 255, 255, 0.88);
   }
 
   .printpack-bar-cta {
-    padding: 2px 9px;
-    font-size: 0.72rem;
+    padding: 2px 8px;
+    font-size: 0.68rem;
     flex-shrink: 0;
   }
 }
@@ -3072,15 +3063,17 @@ textarea.form-control {
    ============================================================ */
 @media (max-width: 768px) {
   .container {
-    padding: 0 18px;
+    padding-left: 20px;
+    padding-right: 20px;
   }
 
   .section {
-    padding: 56px 0;
+    padding-top: 52px;
+    padding-bottom: 52px;
   }
 
   .section-header-left {
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
 
   h1 {
@@ -3153,11 +3146,13 @@ textarea.form-control {
 
 @media (max-width: 480px) {
   .container {
-    padding: 0 16px;
+    padding-left: 18px;
+    padding-right: 18px;
   }
 
   .section {
-    padding: 48px 0;
+    padding-top: 44px;
+    padding-bottom: 44px;
   }
 
   h1 {
@@ -3197,41 +3192,47 @@ textarea.form-control {
     margin-bottom: 14px;
   }
 
-  /* Clean Stats Strip (no awkward negative-margin notch on hero edges) */
+  /* Sleek single-row 4-column Stats Strip matching desktop */
   .stat-strip {
-    padding: 20px 10px;
-    margin-top: 16px;
-    width: calc(100% - 32px);
-    border-radius: 14px;
+    padding: 16px 8px;
+    margin-top: 14px;
+    width: calc(100% - 36px);
+    border-radius: 12px;
     box-shadow: 0 10px 24px -8px rgba(5, 19, 41, 0.25);
   }
 
   .stat-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px 10px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    align-items: start;
   }
 
   .stat-item {
     min-width: 0;
-    border-right: none;
+    padding: 0 4px;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
     border-bottom: none;
-    padding-bottom: 0;
+  }
+
+  .stat-item:last-child {
+    border-right: none;
   }
 
   .stat-number {
-    font-size: 1.7rem;
+    font-size: 1.25rem;
   }
 
   .stat-accent-line {
-    width: 20px;
+    width: 14px;
     height: 2px;
-    margin: 5px auto 6px auto;
+    margin: 4px auto 5px auto;
   }
 
   .stat-label {
-    font-size: 0.64rem;
-    letter-spacing: 0.06em;
+    font-size: 0.54rem;
+    letter-spacing: 0.03em;
+    line-height: 1.25;
   }
 
   /* Product & Installation Cards */
@@ -3305,10 +3306,10 @@ textarea.form-control {
 
   .stat-strip {
     width: calc(100% - 32px);
-    padding: 18px 8px;
+    padding: 14px 6px;
   }
 
   .stat-number {
-    font-size: 1.55rem;
+    font-size: 1.12rem;
   }
 }

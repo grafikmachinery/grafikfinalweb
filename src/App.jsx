@@ -901,7 +901,8 @@ function App({ initialPath = null }) {
                   <strong>{PRINTPACK_CONFIG.eventName}</strong>, {PRINTPACK_CONFIG.datesText}
                 </span>
                 <span className="printpack-bar-mobile-copy">
-                  {PRINTPACK_CONFIG.eventName}, {PRINTPACK_CONFIG.datesShortText}
+                  {printpackLocation ? `${printpackLocation} @ ` : ''}
+                  PrintPack 2027, 30 Jan–3 Feb
                 </span>
                 <a
                   href="/contact"
@@ -911,9 +912,6 @@ function App({ initialPath = null }) {
                   Book a meeting
                 </a>
               </div>
-              {printpackLocation && (
-                <div className="printpack-bar-mobile-line2">{printpackLocation}</div>
-              )}
             </div>
           </div>
         </div>
