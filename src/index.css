@@ -3168,3 +3168,110 @@ textarea.form-control {
     font-size: 1.48rem;
   }
 }
+
+/* ============================================================
+   Mobile Phase 2: Homepage (Hero, Stats Strip, Cards, Exhibitions)
+   Strictly scoped to mobile breakpoints; desktop unchanged.
+   ============================================================ */
+@media (max-width: 768px) {
+  /* Hero tuning */
+  .hero-section {
+    min-height: 330px;
+    padding: 28px 0 44px 0;
+  }
+
+  /* Compact 2x2 Stats Strip */
+  .stat-strip {
+    padding: 24px 0;
+    margin-top: -24px;
+    width: calc(100% - 32px);
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 12px;
+  }
+
+  .stat-item {
+    min-width: 0;
+    border-right: none;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .stat-number {
+    font-size: 2rem;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* Product & Installation Cards */
+  .products-teaser-head {
+    margin-bottom: 28px;
+  }
+
+  .product-card-body {
+    padding: 18px;
+  }
+
+  .product-card-title {
+    font-size: 1.12rem;
+    margin-bottom: 8px;
+  }
+
+  .install-card {
+    padding: 18px;
+  }
+
+  /* Exhibition Slider */
+  .about-section-exhibitions {
+    padding: 48px 0;
+  }
+
+  .exhibition-split {
+    gap: 24px;
+  }
+
+  .exhibition-heading {
+    font-size: 1.5rem;
+  }
+
+  .exhibition-nav {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+
+  .exhibition-nav--prev {
+    left: 10px;
+  }
+
+  .exhibition-nav--next {
+    right: 10px;
+  }
+
+  .exhibition-slide-overlay {
+    padding: 20px 16px 14px;
+  }
+
+  .exhibition-dots {
+    bottom: 12px;
+    right: 14px;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stat-strip {
+    width: calc(100% - 24px);
+    padding: 20px 0;
+  }
+
+  .stat-number {
+    font-size: 1.75rem;
+  }
+}
