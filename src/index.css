@@ -468,9 +468,9 @@ p {
 /* Full-Bleed Auto-Rotating Slideshow Hero Section */
 .hero-section {
   position: relative;
-  height: calc(100vh - 205px);
-  min-height: 420px;
-  max-height: 560px;
+  height: calc(100vh - 205px - var(--promo-bar-height, 0px));
+  min-height: calc(420px - var(--promo-bar-height, 0px));
+  max-height: calc(560px - var(--promo-bar-height, 0px));
   display: flex;
   align-items: center;
   color: var(--neutral-white);
@@ -557,9 +557,9 @@ p {
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
   .hero-section {
-    height: calc(100vh - 205px);
-    min-height: 400px;
-    max-height: 520px;
+    height: calc(100vh - 205px - var(--promo-bar-height, 0px));
+    min-height: calc(400px - var(--promo-bar-height, 0px));
+    max-height: calc(520px - var(--promo-bar-height, 0px));
     padding: 20px 0 44px 0;
   }
   .hero-text-panel {
@@ -2939,5 +2939,129 @@ textarea.form-control {
   .lightbox-active-img {
     max-width: 94vw;
     max-height: 78vh;
+  }
+}
+
+/* ============================================================
+   PrintPack India 2027 Promotion (Announcement Bar)
+   ============================================================ */
+.app-layout {
+  --promo-bar-height: 0px;
+}
+
+.app-layout.has-promo-bar {
+  --promo-bar-height: 40px;
+}
+
+.printpack-bar {
+  position: relative;
+  z-index: 1001;
+  background-color: var(--primary-navy);
+  color: var(--neutral-white);
+  min-height: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+}
+
+.printpack-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  min-height: 40px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.printpack-bar-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.84rem;
+  line-height: 1.3;
+}
+
+.printpack-bar-line1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+.printpack-bar-desktop-copy strong {
+  font-weight: 600;
+}
+
+.printpack-bar-mobile-copy,
+.printpack-bar-mobile-line2 {
+  display: none;
+}
+
+.printpack-bar-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--neutral-white);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 9999px;
+  padding: 3px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.printpack-bar-cta:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: var(--neutral-white);
+}
+
+@media (max-width: 768px) {
+  .printpack-bar-inner {
+    justify-content: center;
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  .printpack-bar-content {
+    align-items: center;
+    text-align: center;
+    font-size: 0.76rem;
+    gap: 3px;
+    width: 100%;
+  }
+
+  .printpack-bar-line1 {
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .printpack-bar-desktop-copy {
+    display: none;
+  }
+
+  .printpack-bar-mobile-copy {
+    display: inline;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .printpack-bar-mobile-line2 {
+    display: block;
+    font-size: 0.74rem;
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .printpack-bar-cta {
+    padding: 2px 9px;
+    font-size: 0.72rem;
+    flex-shrink: 0;
   }
 }

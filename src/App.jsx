@@ -39,6 +39,11 @@ import {
 import { GALLERY_PHOTOS } from './galleryData.js';
 export { GALLERY_PHOTOS };
 import IntroAnimation from './IntroAnimation.jsx';
+import {
+  PRINTPACK_CONFIG,
+  getPrintPackLocationText,
+  isPrintPackActive,
+} from './printpackConfig.js';
 
 // Custom Social SVG Icon Components (Lucide brand icons fallback)
 const FacebookIcon = ({ size = 20, ...props }) => (
@@ -613,6 +618,15 @@ function App({ initialPath = null }) {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // PrintPack India 2027 Promotion State
+  const [promoActive, setPromoActive] = useState(() => isPrintPackActive());
+  const printpackLocation = getPrintPackLocationText();
+  const showPromoBar = promoActive;
+
+  useEffect(() => {
+    setPromoActive(isPrintPackActive());
+  }, []);
+
   // Scroll Listener for Frosted Glass Navbar Transition
   useEffect(() => {
     const handleScroll = () => {
@@ -668,6 +682,7 @@ function App({ initialPath = null }) {
     setCurrentPage(route.page);
     setSelectedProductId(route.productId);
     document.title = route.title;
+    setPromoActive(isPrintPackActive());
   };
 
   useEffect(() => {
@@ -711,7 +726,8 @@ function App({ initialPath = null }) {
     if (resolved === 'home') resolved = '/';
     else if (!resolved.startsWith('/')) resolved = `/${resolved}`;
 
-    if (window.location.pathname === resolved && !window.location.hash) return;
+    const currentFull = window.location.pathname + window.location.search;
+    if (currentFull === resolved && !window.location.hash) return;
 
     setIsPageTransitioning(true);
     setTimeout(() => {
@@ -870,9 +886,38 @@ function App({ initialPath = null }) {
   };
 
   return (
-    <div className="app-layout">
+    <div className={`app-layout${showPromoBar ? ' has-promo-bar' : ''}`}>
       {/* First-visit Brand Intro Loading Animation */}
       <IntroAnimation />
+
+      {/* Time-limited PrintPack India 2027 Announcement Bar */}
+      {showPromoBar && (
+        <div className="printpack-bar" role="region" aria-label={PRINTPACK_CONFIG.eventName}>
+          <div className="container printpack-bar-inner">
+            <div className="printpack-bar-content">
+              <div className="printpack-bar-line1">
+                <span className="printpack-bar-desktop-copy">
+                  Meet us at {printpackLocation ? <>{printpackLocation} @ </> : null}
+                  <strong>{PRINTPACK_CONFIG.eventName}</strong>, {PRINTPACK_CONFIG.datesText}
+                </span>
+                <span className="printpack-bar-mobile-copy">
+                  {PRINTPACK_CONFIG.eventName}, {PRINTPACK_CONFIG.datesShortText}
+                </span>
+                <a
+                  href="/contact"
+                  className="printpack-bar-cta"
+                  onClick={(e) => handleNavClick(e, '/contact')}
+                >
+                  Book a meeting
+                </a>
+              </div>
+              {printpackLocation && (
+                <div className="printpack-bar-mobile-line2">{printpackLocation}</div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Sticky Header & Navbar */}
       <header className={`navbar-header ${scrolled ? 'scrolled' : ''}`}>
