@@ -3174,23 +3174,42 @@ textarea.form-control {
    Strictly scoped to mobile breakpoints; desktop unchanged.
    ============================================================ */
 @media (max-width: 768px) {
-  /* Hero tuning */
-  .hero-section {
-    min-height: 330px;
-    padding: 28px 0 44px 0;
+  /* Prevent scrolled content bleeding behind logo in mobile navbar */
+  .navbar-header.scrolled {
+    background-color: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 2px 12px rgba(11, 37, 69, 0.08);
   }
 
-  /* Compact 2x2 Stats Strip */
+  /* Hero tuning */
+  .hero-section {
+    min-height: 280px;
+    padding: 24px 0 28px 0;
+  }
+
+  .hero-text-panel {
+    padding: 18px 16px;
+    border-radius: 14px;
+  }
+
+  .hero-headline {
+    font-size: 1.24rem;
+    line-height: 1.32;
+    margin-bottom: 14px;
+  }
+
+  /* Clean Stats Strip (no awkward negative-margin notch on hero edges) */
   .stat-strip {
-    padding: 24px 0;
-    margin-top: -24px;
+    padding: 20px 10px;
+    margin-top: 16px;
     width: calc(100% - 32px);
+    border-radius: 14px;
+    box-shadow: 0 10px 24px -8px rgba(5, 19, 41, 0.25);
   }
 
   .stat-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 20px 12px;
+    gap: 16px 10px;
   }
 
   .stat-item {
@@ -3201,17 +3220,23 @@ textarea.form-control {
   }
 
   .stat-number {
-    font-size: 2rem;
+    font-size: 1.7rem;
+  }
+
+  .stat-accent-line {
+    width: 20px;
+    height: 2px;
+    margin: 5px auto 6px auto;
   }
 
   .stat-label {
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
   }
 
   /* Product & Installation Cards */
   .products-teaser-head {
-    margin-bottom: 28px;
+    margin-bottom: 24px;
   }
 
   .product-card-body {
@@ -3229,7 +3254,7 @@ textarea.form-control {
 
   /* Exhibition Slider */
   .about-section-exhibitions {
-    padding: 48px 0;
+    padding: 44px 0;
   }
 
   .exhibition-split {
@@ -3237,7 +3262,7 @@ textarea.form-control {
   }
 
   .exhibition-heading {
-    font-size: 1.5rem;
+    font-size: 1.45rem;
   }
 
   .exhibition-nav {
@@ -3266,12 +3291,24 @@ textarea.form-control {
 }
 
 @media (max-width: 480px) {
+  .hero-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: auto;
+  }
+
+  .hero-buttons .btn {
+    width: auto;
+    padding: 11px 22px;
+    font-size: 0.88rem;
+  }
+
   .stat-strip {
-    width: calc(100% - 24px);
-    padding: 20px 0;
+    width: calc(100% - 32px);
+    padding: 18px 8px;
   }
 
   .stat-number {
-    font-size: 1.75rem;
+    font-size: 1.55rem;
   }
 }
