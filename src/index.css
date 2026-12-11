@@ -3589,3 +3589,121 @@ textarea.form-control {
     margin-bottom: 14px;
   }
 }
+
+/* ============================================================
+   Mobile Phases 3 & 4: Interior Pages, Contact & Footer
+   Strictly scoped to mobile breakpoints; desktop unchanged.
+   ============================================================ */
+@media (max-width: 768px) {
+  /* Page headers & breadcrumbs */
+  .page-header-strip {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+
+  .page-header-title {
+    font-size: 1.65rem;
+  }
+
+  .page-breadcrumbs {
+    font-size: 0.8rem;
+    gap: 6px;
+  }
+
+  /* About page cards */
+  .founder-tribute-card {
+    padding: 24px 18px;
+  }
+
+  /* Product Detail page */
+  .product-detail-layout {
+    gap: 28px;
+    margin-top: 20px;
+  }
+
+  .product-detail-info h1 {
+    font-size: 1.6rem !important;
+    margin-bottom: 12px !important;
+  }
+
+  .product-detail-thumbs {
+    gap: 8px;
+  }
+
+  .product-detail-spec-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 12px 14px;
+  }
+
+  .product-detail-spec-val {
+    text-align: left;
+    max-width: 100%;
+    font-size: 0.9rem;
+  }
+
+  .product-faq-item {
+    padding: 14px 16px;
+  }
+
+  .product-faq-q {
+    font-size: 0.92rem;
+  }
+
+  /* Gallery CTA */
+  .gallery-cta-box {
+    padding: 24px 18px;
+    gap: 16px;
+  }
+
+  .gallery-cta-text {
+    font-size: 1rem;
+  }
+
+  /* Phase 4: Contact page & iOS input zoom fix */
+  .contact-layout {
+    gap: 28px;
+  }
+
+  .contact-form-card {
+    padding: 22px 18px;
+  }
+
+  .form-control {
+    font-size: 16px;
+  }
+
+  .info-card {
+    padding: 22px 18px;
+  }
+
+  .map-placeholder-box {
+    height: 240px;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 36px 0 24px 0;
+  }
+
+  .footer-grid {
+    gap: 28px;
+    margin-bottom: 32px;
+  }
+
+  .footer-links-list {
+    gap: 4px;
+  }
+
+  .footer-links-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .footer-social-link {
+    width: 44px;
+    height: 44px;
+  }
+}
