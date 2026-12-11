@@ -1447,7 +1447,7 @@ function App({ initialPath = null }) {
                     Established by key industry specialists with over three decades of engineering expertise, Grafik Machinery International has earned a highly reputed brand status across India and international B2B print packaging markets.
                   </p>
                   <p>
-                    We specialize in delivering high-end, cost-effective solutions for ultraviolet curing, inline press coating, and carton pasting. Our continuous R&D ensures every machine satisfies strict international quality standards.
+                    We specialize in delivering high-end, cost-effective solutions for ultraviolet curing, inline press coating, and carton pasting. Our continuous R&amp;D ensures every machine satisfies strict international quality standards.
                   </p>
                   <a href="/about" className="btn btn-text" style={{ paddingLeft: 0, marginTop: '8px' }} onClick={(e) => handleNavClick(e, '/about')}>
                     Read our full story <ChevronRight size={18} />

@@ -191,10 +191,11 @@ async function prerender() {
     if (route === '/') {
       schemas.push({
         '@context': 'https://schema.org',
-        '@type': 'Organization',
+        '@type': ['Organization', 'LocalBusiness'],
         'name': 'Grafik Machinery International',
         'url': BASE_URL,
         'logo': `${BASE_URL}/grafik_logo_transparent.png`,
+        'image': `${BASE_URL}/about_exhibition.jpg`,
         'foundingDate': '1989',
         'description': 'Manufacturer, exporter, and supplier of UV curing systems, LED UV systems, carton folder gluers, roller coaters, and customized printing machinery.',
         'telephone': '+919811779251',
@@ -203,8 +204,28 @@ async function prerender() {
           '@type': 'PostalAddress',
           'streetAddress': 'F-289, Flatted Factory Complex, Okhla Phase III',
           'addressLocality': 'New Delhi',
+          'addressRegion': 'Delhi',
           'postalCode': '110020',
           'addressCountry': 'IN'
+        },
+        'geo': {
+          '@type': 'GeoCoordinates',
+          'latitude': 28.5573944,
+          'longitude': 77.2618075
+        },
+        'areaServed': ['India', 'Worldwide'],
+        'hasOfferCatalog': {
+          '@type': 'OfferCatalog',
+          'name': 'Industrial Printing, UV Curing & Carton Packaging Machinery',
+          'itemListElement': PRODUCTS.map((p) => ({
+            '@type': 'Offer',
+            'itemOffered': {
+              '@type': 'Product',
+              'name': p.name,
+              'description': p.shortDesc,
+              'url': `${BASE_URL}/product/${p.id}`
+            }
+          }))
         },
         'sameAs': [
           'https://www.facebook.com/Grafikmachinery',
@@ -217,6 +238,14 @@ async function prerender() {
       const pm = PRODUCT_META[slug];
       const productObj = PRODUCTS.find((p) => p.id === slug);
       if (pm) {
+        const additionalProperty = productObj?.specifications
+          ? Object.entries(productObj.specifications).map(([name, value]) => ({
+              '@type': 'PropertyValue',
+              name,
+              value
+            }))
+          : undefined;
+
         schemas.push({
           '@context': 'https://schema.org',
           '@type': 'Product',
@@ -226,6 +255,7 @@ async function prerender() {
           'url': canonicalUrl,
           'brand': { '@type': 'Brand', 'name': 'Grafik Machinery International' },
           'manufacturer': { '@type': 'Organization', 'name': 'Grafik Machinery International', 'url': BASE_URL },
+          ...(additionalProperty ? { additionalProperty } : {}),
           'offers': {
             '@type': 'Offer',
             'url': canonicalUrl,
@@ -276,6 +306,23 @@ async function prerender() {
             { '@type': 'ListItem', 'position': 2, 'name': pageLabelMap[route], 'item': canonicalUrl }
           ]
         });
+        if (route === '/products') {
+          schemas.push({
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            'name': 'Industrial Printing & Packaging Machinery Catalog',
+            'url': canonicalUrl,
+            'mainEntity': {
+              '@type': 'ItemList',
+              'itemListElement': PRODUCTS.map((p, idx) => ({
+                '@type': 'ListItem',
+                'position': idx + 1,
+                'name': p.name,
+                'url': `${BASE_URL}/product/${p.id}`
+              }))
+            }
+          });
+        }
       }
     }
 
@@ -314,6 +361,82 @@ async function prerender() {
   }
 
   fs.rmSync(distSsrPath, { recursive: true, force: true });
+  // ── 7. Auto-generate sitemap.xml with fresh lastmod & product images ────
+  const today = new Date().toISOString().split('T')[0];
+  const escXml = (str) =>
+    String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+
+  const staticUrls = [
+    { loc: `${BASE_URL}/`, changefreq: 'weekly', priority: '1.0' },
+    {
+      loc: `${BASE_URL}/about`,
+      changefreq: 'monthly',
+      priority: '0.8',
+      image: {
+        loc: `${BASE_URL}/about_exhibition.jpg`,
+        title: 'Grafik Machinery International Exhibition',
+        caption: 'Grafik Machinery International showcase and industrial machinery booth'
+      }
+    },
+    { loc: `${BASE_URL}/products`, changefreq: 'weekly', priority: '0.9' },
+    ...PRODUCTS.map((p) => ({
+      loc: `${BASE_URL}/product/${p.id}`,
+      changefreq: 'monthly',
+      priority: '0.9',
+      image: {
+        loc: `${BASE_URL}${p.image}`,
+        title: p.name,
+        caption: p.shortDesc
+      }
+    })),
+    {
+      loc: `${BASE_URL}/gallery`,
+      changefreq: 'monthly',
+      priority: '0.7',
+      image: {
+        loc: `${BASE_URL}/hero.jpg`,
+        title: 'Grafik Machinery Factory Gallery',
+        caption: 'Factory floor, assembly lines, and industrial printing machinery'
+      }
+    },
+    { loc: `${BASE_URL}/contact`, changefreq: 'monthly', priority: '0.8' },
+  ];
+
+  const sitemapXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+    '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    ...staticUrls.map((u) => {
+      const lines = [
+        '  <url>',
+        `    <loc>${escXml(u.loc)}</loc>`,
+        `    <lastmod>${today}</lastmod>`,
+        `    <changefreq>${u.changefreq}</changefreq>`,
+        `    <priority>${u.priority}</priority>`,
+      ];
+      if (u.image) {
+        lines.push('    <image:image>');
+        lines.push(`      <image:loc>${escXml(u.image.loc)}</image:loc>`);
+        lines.push(`      <image:title>${escXml(u.image.title)}</image:title>`);
+        lines.push(`      <image:caption>${escXml(u.image.caption)}</image:caption>`);
+        lines.push('    </image:image>');
+      }
+      lines.push('  </url>');
+      return lines.join('\n');
+    }),
+    '</urlset>',
+    ''
+  ].join('\n');
+
+  fs.writeFileSync(path.resolve(distPath, 'sitemap.xml'), sitemapXml);
+  fs.writeFileSync(path.resolve(projectRoot, 'public', 'sitemap.xml'), sitemapXml);
+  console.log('  ✓ /sitemap.xml -> dist/sitemap.xml & public/sitemap.xml');
+
   console.log('\u2728 Static pre-rendering successfully completed!');
 }
 
