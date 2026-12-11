@@ -3354,3 +3354,238 @@ textarea.form-control {
     font-size: 1.85rem;
   }
 }
+
+/* ============================================================
+   Product SEO Enrichment & Hero Eyebrow
+   ============================================================ */
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 10px;
+}
+
+.product-seo-sections {
+  margin-top: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.product-seo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.product-seo-card {
+  background: var(--neutral-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  text-align: left;
+  box-shadow: 0 4px 16px rgba(11, 37, 69, 0.03);
+}
+
+.product-seo-heading {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.product-app-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.product-app-tag {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background-color: var(--neutral-light);
+  border: 1px solid var(--border-light);
+  color: var(--primary-navy);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.product-highlights-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.product-highlights-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--neutral-body);
+}
+
+.product-highlight-check {
+  color: var(--primary-steel);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.product-faq-section {
+  text-align: left;
+}
+
+.product-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.product-faq-item {
+  background: var(--neutral-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+}
+
+.product-faq-q {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--primary-navy);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.product-faq-q::-webkit-details-marker {
+  display: none;
+}
+
+.product-faq-q::after {
+  content: '+';
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--primary-steel);
+  flex-shrink: 0;
+}
+
+.product-faq-item[open] .product-faq-q::after {
+  content: '−';
+}
+
+.product-faq-a {
+  margin: 12px 0 0 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--neutral-body);
+}
+
+.product-related-section {
+  text-align: left;
+}
+
+.product-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.product-related-card {
+  background: var(--neutral-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-related-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -8px rgba(11, 37, 69, 0.14);
+}
+
+.product-related-img-wrap {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--neutral-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.product-related-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-related-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-related-body h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+  margin-bottom: 8px;
+}
+
+.product-related-body p {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--neutral-body);
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+.product-related-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--primary-steel);
+}
+
+@media (max-width: 768px) {
+  .hero-eyebrow {
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+
+  .product-seo-sections {
+    margin-top: 36px;
+    gap: 28px;
+  }
+
+  .product-seo-grid,
+  .product-related-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .product-seo-card {
+    padding: 20px;
+  }
+
+  .product-seo-heading {
+    font-size: 1.15rem;
+    margin-bottom: 14px;
+  }
+}

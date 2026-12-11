@@ -213,7 +213,7 @@ export const PRODUCTS = [
     id: 'uv-curing-systems',
     name: 'U.V. Curing Systems',
     shortDesc: 'High-performance ultraviolet curing systems available in sizes from 250mm to 1000mm.',
-    longDesc: 'Our flagship Grafik Tech U.V. Curing Systems are designed to resolve complex printing challenges. Built with premium materials, they offer exceptional drying speed, thermal stability, and energy efficiency. Suitable for various substrates and high-speed production lines.',
+    longDesc: 'Our flagship Grafik Tech U.V. Curing Systems are engineered for high-speed industrial drying of UV varnishes, spot UV coatings, and UV inks. Built with imported high-intensity UV lamps, precision reflector housings, and variable-speed conveyors, they deliver instant curing, high-gloss finish, and continuous thermal stability across demanding production lines.',
     specifications: {
       'Sizes Available': '250, 400, 500, 700 to 1000 mm',
       'Power Source': 'High-intensity UV lamps (imported from USA)',
@@ -222,13 +222,42 @@ export const PRODUCTS = [
       'Application': 'Post-press coating drying, gloss curing'
     },
     image: '/product_uv_curing.jpg',
+    imageAlt: 'Grafik Tech UV Curing System 250mm to 1000mm conveyor dryer for printing and packaging',
+    applications: [
+      'Mono-Carton & Duplex Board Gloss UV',
+      'Spot UV & Textured UV Effects',
+      'Commercial Brochure & Book Covers',
+      'MetPET & Laminated Packaging Sheets',
+      'Post-Press Roller Coater Lines'
+    ],
+    highlights: [
+      'Instant curing eliminates set-off and lets coated sheets move directly to die-cutting or folding.',
+      'Available in widths from 250 mm to 1000 mm to match offset, screen, and roller coater lines.',
+      'High-efficiency exhaust blower and heat-management hood protect thin paper and board substrates.',
+      'Backed by over 35 years of Indian manufacturing and spare-parts support.'
+    ],
+    faqs: [
+      {
+        q: 'What sheet widths are available in Grafik UV Curing Systems?',
+        a: 'Standard conveyor curing widths range from 250 mm, 400 mm, 500 mm, and 700 mm up to 1000 mm, with custom widths built to order.'
+      },
+      {
+        q: 'Can this UV dryer pair with an existing roller coater or screen printing line?',
+        a: 'Yes. The variable-speed AC conveyor drive synchronizes smoothly with roller coaters, screen presses, and automatic sheet stackers.'
+      },
+      {
+        q: 'What substrates can be cured on this UV curing machine?',
+        a: 'It cures UV coatings and inks on paper, duplex board, art card, MetPET boards, labels, and plastic sheets.'
+      }
+    ],
+    relatedIds: ['led-uv-systems', 'roller-coater', 'sheet-stacker'],
     icon: Sun
   },
   {
     id: 'led-uv-systems',
     name: 'LED UV Systems',
     shortDesc: 'Eco-friendly and energy-efficient LED UV curing solutions for modern presses.',
-    longDesc: 'Engineered for energy efficiency and minimal thermal stress on printing substrates. Our LED UV curing systems provide instant on/off capabilities, incredibly long life cycles (20,000+ hours), and zero ozone emissions, making them the future of B2B printing plants.',
+    longDesc: 'Engineered for energy efficiency and minimal thermal stress on printing substrates. Our LED UV curing systems provide instant on/off capabilities, 20,000+ operating hours, and zero ozone emissions — ideal for retrofitting sheetfed offset presses and heat-sensitive packaging lines without IR heat distortion.',
     specifications: {
       'Wavelength': '395nm / 385nm',
       'Life Span': '20,000+ Operating Hours',
@@ -237,13 +266,42 @@ export const PRODUCTS = [
       'Thermal Load': 'Zero heat radiation on paper'
     },
     image: '/product_led_uv.jpg',
+    imageAlt: 'Grafik LED UV Curing System 395nm cassette for sheetfed offset printing presses',
+    applications: [
+      'Sheetfed Offset Press Retrofits',
+      'Heat-Sensitive Film, PVC & BOPP',
+      'Pharma & Food Packaging Cartons',
+      'Commercial High-Speed Offset Printing',
+      'MetPET & Non-Absorbent Substrates'
+    ],
+    highlights: [
+      'Up to 70% lower power consumption compared to conventional mercury-arc UV lamps.',
+      'Instant on/off switching with zero warm-up wait time and zero ozone exhaust ducting.',
+      'Cold curing (385nm / 395nm) prevents paper shrinkage, cockling, and register issues.',
+      'Long 20,000+ hour LED module lifespan reduces lamp replacement downtime.'
+    ],
+    faqs: [
+      {
+        q: 'Can Grafik LED UV Systems be retrofitted onto existing offset presses?',
+        a: 'Yes. We customize mounting brackets and PLC interlocks for Heidelberg, Komori, Mitsubishi, Planeta, KBA, and other sheetfed offset presses.'
+      },
+      {
+        q: 'How much electricity does an LED UV curing system save?',
+        a: 'Because LED arrays draw power only during active printing with no standby idling, plants typically save 50% to 70% energy versus mercury UV.'
+      },
+      {
+        q: 'Does LED UV curing require exhaust ducting for ozone?',
+        a: 'No. LED UV emits narrow-band 385nm/395nm light with zero ozone generation and minimal ambient heat.'
+      }
+    ],
+    relatedIds: ['interdeck-uv', 'uv-curing-systems', 'print-plus-coat'],
     icon: Cpu
   },
   {
     id: 'carton-folding-gluing',
     name: 'Carton Folding and Gluing Machine',
     shortDesc: 'Equipped with prefold and lock bottom attachments for versatile packaging lines.',
-    longDesc: 'A versatile machine capable of handling various carton designs. Standard configurations include lock-bottom and prefolding attachments. Precision guides, robust drive belts, and simple controls make it ideal for high-volume packaging manufacturers looking for high uptime.',
+    longDesc: 'A high-speed, versatile carton folder gluer (carton pasting machine) built for straight-line, prefold, and crash-lock bottom boxes. Precision carrier guides, robust multi-belt drives, and intuitive operator controls make it ideal for high-volume mono-carton, pharma, FMCG, and corrugated packaging plants.',
     specifications: {
       'Max Speed': '250 m/min',
       'Paperboard Range': '200 - 600 gsm',
@@ -252,13 +310,42 @@ export const PRODUCTS = [
       'Drive System': 'Synchronized multi-belt drive'
     },
     image: '/product_carton_gluer.jpg',
+    imageAlt: 'Grafik Carton Folding and Gluing Machine with prefold and lock bottom attachments',
+    applications: [
+      'Pharmaceutical & Cosmetics Mono-Cartons',
+      'Crash-Lock Bottom Food & FMCG Boxes',
+      'Straight-Line & Double-Wall Cartons',
+      'E-Flute & F-Flute Micro-Corrugated Boxes',
+      'High-Volume Export Packaging Converters'
+    ],
+    highlights: [
+      'Runs up to 250 m/min across 200–600 gsm duplex/art board and N/F/E-flute corrugated.',
+      'Standard prefold and lock-bottom attachments handle complex box geometries out of the box.',
+      'Synchronized multi-belt drive ensures square folding without fish-tailing or glue squeeze-out.',
+      'Quick job changeover minimizes setup time between short and medium carton runs.'
+    ],
+    faqs: [
+      {
+        q: 'What box styles can this carton folding and gluing machine run?',
+        a: 'It runs straight-line side-seam cartons, prefolded cartons (1st and 3rd crease), and crash-lock bottom boxes.'
+      },
+      {
+        q: 'Can it handle both paperboard and corrugated cartons?',
+        a: 'Yes. It supports 200 to 600 gsm paperboard as well as N, F, and E-flute corrugated board.'
+      },
+      {
+        q: 'Do you also manufacture mini, baby, or jumbo folder gluers?',
+        a: 'Yes, alongside our standard prefold lock-bottom folder gluer, we build mini, baby, and jumbo corrugated folder gluers.'
+      }
+    ],
+    relatedIds: ['window-patching', 'cache-cover-gluer', 'uv-curing-systems'],
     icon: Layers
   },
   {
     id: 'window-patching',
     name: 'Window Patching and Liner Carton Machine',
     shortDesc: 'High-precision window film patching for toy, cosmetic, and food boxes.',
-    longDesc: 'Designed to apply clear film patches to pre-cut carton blanks for packaging styles requiring visual product displays (e.g. cosmetic boxes, toy packs). High gluing accuracy, adjustable film cutting length, and speed controls ensure zero-defect packaging runs.',
+    longDesc: 'Designed to apply clear PET, PVC, or OPP window film patches onto die-cut carton blanks at speeds up to 8,000 sheets/hour. High rotary disc gluing accuracy, adjustable film cut length, and smooth vacuum feeding ensure crystal-clear, wrinkle-free window boxes.',
     specifications: {
       'Max Blank Width': '800 mm',
       'Film Length': '50 - 350 mm',
@@ -267,13 +354,42 @@ export const PRODUCTS = [
       'Materials': 'PET, PVC, OPP film window patch'
     },
     image: '/carton_gluer.jpg',
+    imageAlt: 'Grafik Window Patching and Liner Carton Machine for cosmetic and food packaging',
+    applications: [
+      'Cosmetic & Personal Care Window Cartons',
+      'Toy & Gift Display Packaging',
+      'Bakery, Confectionery & Dry Food Boxes',
+      'Pharma & Healthcare Display Packs',
+      'Liner Carton Film Lamination'
+    ],
+    highlights: [
+      'Handles PET, PVC, and OPP transparent window films with cut lengths from 50 to 350 mm.',
+      'Precision rotary disc glue application prevents adhesive smear onto clear film windows.',
+      'Up to 8,000 sheets/hour output for high-volume retail packaging converters.',
+      'Handles blanks up to 800 mm wide with fast registration adjustment.'
+    ],
+    faqs: [
+      {
+        q: 'Which transparent films work on the Grafik Window Patching Machine?',
+        a: 'It supports PET, PVC, and OPP window films in roll form with adjustable cut lengths from 50 mm to 350 mm.'
+      },
+      {
+        q: 'What is the maximum carton blank width supported?',
+        a: 'The machine accommodates carton blanks up to 800 mm wide at production speeds up to 8,000 sheets/hour.'
+      },
+      {
+        q: 'Can this machine also be paired with a carton folder gluer?',
+        a: 'Yes, blanks are window-patched first and then folded and pasted on our Carton Folding and Gluing Machine.'
+      }
+    ],
+    relatedIds: ['carton-folding-gluing', 'cache-cover-gluer', 'roller-coater'],
     icon: Maximize
   },
   {
     id: 'roller-coater',
     name: 'Roller Coater for UV and Aqueous Varnish',
     shortDesc: 'High-speed automated varnishing and coating machines for full sheet gloss.',
-    longDesc: 'Our heavy-duty roller coating system provides beautiful, uniform coverage of both UV and water-based (aqueous) varnishes. It is the perfect unit for post-press finishing, delivering beautiful high-gloss or matte coatings on brochure covers, packaging sheets, and graphics cards.',
+    longDesc: 'Our heavy-duty roller coater applies uniform, mirror-smooth coatings of both UV varnish and water-based (aqueous) varnish. Engineered as the ideal post-press finishing unit for brochure covers, folding cartons, book jackets, and commercial sheets needing high-gloss, matte, or protective coatings.',
     specifications: {
       'Maximum Width': '750 mm / 1000 mm options',
       'Coating Material': 'UV Varnish & Aqueous Varnish',
@@ -281,14 +397,43 @@ export const PRODUCTS = [
       'Production Capacity': 'Up to 4,000 sheets/hour',
       'Roller Type': 'Imported polyurethane application roller'
     },
-    image: '/hero.jpg',
+    image: '/gallery/press-roller-coating-unit-electric-drive.jpg',
+    imageAlt: 'Grafik Roller Coater for UV and Aqueous Varnish with electric drive and polyurethane roller',
+    applications: [
+      'Full-Sheet UV Gloss & Matte Varnishing',
+      'Aqueous (Water-Based) Protective Coating',
+      'Packaging Cartons & Book Covers',
+      'Playing Cards, Posters & Labels',
+      'Inline UV Dryer & Stacker Finishing Lines'
+    ],
+    highlights: [
+      'Dual-purpose coating head handles both UV-curable and water-based aqueous varnishes.',
+      'Micrometer dial doctor-blade adjustment gives repeatable coat-weight control.',
+      'Imported polyurethane application roller ensures streak-free, even coverage up to 4,000 sheets/hour.',
+      'Available in 750 mm and 1000 mm widths to integrate with Grafik UV Curing Systems.'
+    ],
+    faqs: [
+      {
+        q: 'Can one Roller Coater run both UV varnish and aqueous varnish?',
+        a: 'Yes. The machine is designed for both UV-curable and water-based aqueous varnishes with easy wash-up between jobs.'
+      },
+      {
+        q: 'Do I need a separate dryer after the Roller Coater?',
+        a: 'For UV varnish, it pairs directly with a Grafik UV Curing System; for aqueous varnish, an IR/hot-air drying tunnel is used.'
+      },
+      {
+        q: 'What sheet widths does the Roller Coater support?',
+        a: 'Standard models are offered in 750 mm (30 inch) and 1000 mm (40 inch) maximum sheet widths.'
+      }
+    ],
+    relatedIds: ['uv-curing-systems', 'sheet-stacker', 'print-plus-coat'],
     icon: Wind
   },
   {
     id: 'cache-cover-gluer',
     name: 'Cache Cover Folder Gluer Machine',
     shortDesc: 'Specialized folding and pasting device for passport, cache, and folder jackets.',
-    longDesc: 'Designed to handle folding and gluing of passport jackets, cache covers, file folders, and customized jackets. A highly specialized machine that eliminates manual folding errors, ensuring exact alignment and clean glue seams for premium products.',
+    longDesc: 'Purpose-built for folding and gluing passport jackets, cache covers, pocket folders, certificate holders, and custom paperboard sleeves. Eliminates slow manual pasting errors by delivering crisp dual-fold alignment, clean glue seams, and reliable suction friction feeding.',
     specifications: {
       'Suitable For': 'Passport covers, cache covers, pocket folders',
       'Folding Steps': 'Automatic dual fold',
@@ -297,13 +442,42 @@ export const PRODUCTS = [
       'Feeder Type': 'Bottom suction friction feeder'
     },
     image: '/product_folder_gluer.jpg',
+    imageAlt: 'Grafik Cache Cover Folder Gluer Machine for passport jackets and pocket folders',
+    applications: [
+      'Passport & Travel Document Jackets',
+      'Corporate Presentation & Pocket Folders',
+      'Bank Passbook & Cache Covers',
+      'Certificate & Menu Holders',
+      'Stationery & Commercial Finishing Houses'
+    ],
+    highlights: [
+      'Automatic dual-fold mechanism eliminates manual creasing and hand-pasting bottlenecks.',
+      'Bottom suction friction feeder feeds pre-printed and laminated covers without scuffing.',
+      'Supports precision cold-glue nozzle application with optional hot-melt gluing.',
+      'Digital touch counter tracks batch quantities accurately for commercial print runs.'
+    ],
+    faqs: [
+      {
+        q: 'What products is the Cache Cover Folder Gluer designed for?',
+        a: 'It is built specifically for pocket folders, passport covers, passbook/cache covers, and custom folded stationery jackets.'
+      },
+      {
+        q: 'Does it use cold glue or hot melt adhesive?',
+        a: 'Standard configuration uses a precision cold-glue nozzle system, with hot-melt gluing available as an option.'
+      },
+      {
+        q: 'Can it feed laminated or UV-coated cover stock?',
+        a: 'Yes. Its bottom suction friction feeder handles coated, laminated, and heavy cover stocks cleanly without scratching.'
+      }
+    ],
+    relatedIds: ['carton-folding-gluing', 'window-patching', 'roller-coater'],
     icon: BookOpen
   },
   {
     id: 'sheet-stacker',
     name: 'Automatic Sheet Stacker',
     shortDesc: 'High-speed stacker to organize sheets directly at the end of coating runs.',
-    longDesc: 'Enables continuous operation by automatically stacking coated and dried sheets neatly onto pallets. Synchronized with the speed of the coating machine, it features adjustable side-joggers and sheet deceleration to prevent graphics scratching.',
+    longDesc: 'Enables uninterrupted post-press finishing by automatically jogging and stacking UV-coated and dried sheets neatly onto pallets. Synchronized with your UV curing or coating conveyor, it features adjustable side-joggers and sheet deceleration to protect high-gloss finishes from scratching.',
     specifications: {
       'Maximum Sheet Size': '800 x 1020 mm',
       'Minimum Sheet Size': '300 x 400 mm',
@@ -311,14 +485,43 @@ export const PRODUCTS = [
       'Speed Match': 'Auto-synchronized with conveyor',
       'Pallet Type': 'Standard industrial pallets'
     },
-    image: '/hero.jpg',
+    image: '/gallery/grafik-uv-curing-conveyor-control-console.jpg',
+    imageAlt: 'Grafik Automatic Sheet Stacker and UV curing conveyor delivery system',
+    applications: [
+      'UV Coating & Curing Delivery Lines',
+      'Aqueous Varnishing Post-Press Lines',
+      'Commercial Offset Sheet Collection',
+      'Packaging Board & Art Card Stacking',
+      'High-Volume Print Finishing Automation'
+    ],
+    highlights: [
+      'Auto-synchronizes with upstream UV curing or roller coating conveyor speeds.',
+      'Sheet deceleration and side-jogger paddles align piles cleanly without scratching gloss coats.',
+      'Handles sheet sizes from 300 × 400 mm up to 800 × 1020 mm with 900 mm pile height.',
+      'Cuts manual delivery labor and keeps finishing lines running at full speed.'
+    ],
+    faqs: [
+      {
+        q: 'What sheet sizes can the Automatic Sheet Stacker handle?',
+        a: 'It handles sheets from 300 × 400 mm minimum up to 800 × 1020 mm maximum, stacking up to 900 mm high.'
+      },
+      {
+        q: 'Does it prevent scratches on freshly UV-coated sheets?',
+        a: 'Yes. Built-in sheet deceleration slows sheets before drop, and adjustable side joggers align the pile gently.'
+      },
+      {
+        q: 'Can it connect to an existing Grafik UV Curing System?',
+        a: 'Yes, it connects directly to the delivery end of Grafik UV dryers and roller coaters with synchronized speed control.'
+      }
+    ],
+    relatedIds: ['uv-curing-systems', 'roller-coater', 'carton-folding-gluing'],
     icon: Download
   },
   {
     id: 'print-plus-coat',
     name: 'Print Plus Coat – Coating System',
     shortDesc: 'Inline coating attachment to add coating capability directly to existing offset presses.',
-    longDesc: 'Print Plus Coat is our revolutionary retrofitted coating device. It allows you to coat your existing offset setup inline without affecting print paper quality. Compatible with major printing press brands like Heidelberg, Komori, Planeta, and Adast. It delivers immediate cost savings and inline efficiency.',
+    longDesc: 'Print Plus Coat is our retrofitted inline coating attachment that adds aqueous or UV varnishing capability directly onto existing sheetfed offset presses. Compatible with Heidelberg, Komori, Planeta, and Adast presses, it eliminates offline coating passes, saves floor space, and boosts turnaround speed.',
     specifications: {
       'Retrofit Brands': 'Heidelberg (SORS/SORSZ/SORMZ), Komori (L228/L540), Adast, Planeta',
       'Position': 'Installed directly on the offset press unit',
@@ -326,14 +529,43 @@ export const PRODUCTS = [
       'Coating Style': 'Coarse or fine varnish coating',
       'Ink Compatibility': 'UV and conventional inks'
     },
-    image: '/hero.jpg',
+    image: '/gallery/offset-press-roller-tower-motor-attachment.jpg',
+    imageAlt: 'Grafik Print Plus Coat inline offset press coating unit attachment',
+    applications: [
+      'Inline Aqueous & UV Coating on Offset Presses',
+      'Heidelberg SORS / SORSZ / SORMZ Retrofits',
+      'Komori L228 / L540 & Planeta Press Upgrades',
+      'Commercial Packaging & Label Printers',
+      'Space-Constrained Print Shops'
+    ],
+    highlights: [
+      'Mounts directly onto your existing offset press — zero extra floor space required.',
+      'Combines printing and varnish coating in a single pass, cutting labor and drying time.',
+      'Proven compatibility with Heidelberg, Komori, Planeta, and Adast sheetfed presses.',
+      'Works with both conventional and UV inks for matte, satin, or gloss finishing.'
+    ],
+    faqs: [
+      {
+        q: 'Which offset printing presses are compatible with Print Plus Coat?',
+        a: 'It retrofits cleanly onto Heidelberg (SORS/SORSZ/SORMZ), Komori (L228/L540), Adast, Planeta, and similar sheetfed presses.'
+      },
+      {
+        q: 'Does Print Plus Coat require extra factory floor space?',
+        a: 'No. Because it mounts directly on the press unit, it adds inline coating capability with zero extra footprint.'
+      },
+      {
+        q: 'Can it run both UV and aqueous coatings?',
+        a: 'Yes, it supports both coarse and fine varnish coating with conventional or UV curing setups.'
+      }
+    ],
+    relatedIds: ['interdeck-uv', 'led-uv-systems', 'roller-coater'],
     icon: PlusSquare
   },
   {
     id: 'interdeck-uv',
     name: 'Interdeck/End of Press UV Curing System',
     shortDesc: 'Flexible interdeck drying systems for multicolor high-speed offset setups.',
-    longDesc: 'Designed for multi-color sheetfed offset presses. Interdeck systems are installed between printing units to dry ink instantly before the next color is applied, preventing smearing and enabling printing on non-absorbent plastics, foils, and high-gloss boards.',
+    longDesc: 'Engineered for multicolor sheetfed offset presses printing on non-absorbent plastics, metallic foils, MetPET, and heavy packaging boards. Interdeck UV cassettes cure ink instantly between printing units to stop wet-on-wet smearing, paired with an end-of-press UV dryer and PLC touchscreen console.',
     specifications: {
       'Lamp Count': '1 to 3 interdeck units + end of press dryer',
       'Cooling Method': 'Water-cooled shutters & air-cooled lamp bodies',
@@ -341,7 +573,36 @@ export const PRODUCTS = [
       'Control': 'PLC touch screen console',
       'Shutters': 'Pneumatic fast-action shutter control'
     },
-    image: '/hero.jpg',
+    image: '/gallery/interdeck-uv-cassette-housing-installation.jpg',
+    imageAlt: 'Grafik Interdeck and End of Press UV Curing cassette installed on multicolor offset press',
+    applications: [
+      'Multicolor Sheetfed Offset UV Printing',
+      'MetPET, Foil & Plastic Packaging Printing',
+      'High-Opacity White Ink Overprinting',
+      'Heavy Packaging Board & Luxury Cartons',
+      'Heidelberg, Komori, KBA & Mitsubishi Presses'
+    ],
+    highlights: [
+      'Instant interdeck curing between color stations prevents ink trapping issues and smearing.',
+      'Water-cooled pneumatic shutters shield substrates immediately whenever the press stops.',
+      'Full PLC touchscreen console integrates directly with existing press speed and safety interlocks.',
+      'Modular 1 to 3 interdeck cassette positions plus dedicated end-of-press curing.'
+    ],
+    faqs: [
+      {
+        q: 'Why use interdeck UV curing instead of only an end-of-press dryer?',
+        a: 'Interdeck curing dries ink between color units—essential when printing opaque white or heavy ink coverage on MetPET, PVC, and foil boards.'
+      },
+      {
+        q: 'How are substrates protected when the press slows down or stops?',
+        a: 'Fast-acting pneumatic water-cooled shutters close automatically via press safety interlocks to block UV heat immediately.'
+      },
+      {
+        q: 'How many interdeck lamp positions can be installed?',
+        a: 'Systems are configured with 1 to 3 movable interdeck UV cassettes plus an end-of-press curing unit, controlled from one PLC console.'
+      }
+    ],
+    relatedIds: ['led-uv-systems', 'print-plus-coat', 'uv-curing-systems'],
     icon: Activity
   }
 ];
@@ -509,15 +770,15 @@ export function getRouteFromPath(initialPath) {
     if (product) {
       // Per-product SEO titles from the SEO table
       const PRODUCT_TITLES = {
-        'uv-curing-systems':    'UV Curing Systems 250 to 1000 mm - Grafik Machinery',
-        'led-uv-systems':       'LED UV Curing Systems - Grafik Machinery International',
-        'carton-folding-gluing':'Carton Folding and Gluing Machine - Grafik Machinery',
-        'cache-cover-gluer':    'Cache Cover Folder Gluer Machine - Grafik Machinery',
-        'window-patching':      'Window Patching and Liner Carton Machine - Grafik',
-        'roller-coater':        'Roller Coater for UV and Aqueous Varnish - Grafik',
-        'print-plus-coat':      'Print Plus Coat Coating System - Grafik Machinery',
-        'interdeck-uv':         'Interdeck and End of Press UV Curing - Grafik',
-        'sheet-stacker':        'Automatic Sheet Stacker - Grafik Machinery International',
+        'uv-curing-systems':    'UV Curing Systems (250–1000 mm) Manufacturer | Grafik Machinery',
+        'led-uv-systems':       'LED UV Curing System for Offset Presses | Grafik Machinery',
+        'carton-folding-gluing':'Carton Folder Gluer & Pasting Machine | Grafik Machinery',
+        'cache-cover-gluer':    'Cache Cover & Pocket Folder Gluer Machine | Grafik Machinery',
+        'window-patching':      'Window Patching & Liner Carton Machine | Grafik Machinery',
+        'roller-coater':        'Roller Coater for UV & Aqueous Varnish | Grafik Machinery',
+        'print-plus-coat':      'Print Plus Coat Inline Offset Coating System | Grafik Machinery',
+        'interdeck-uv':         'Interdeck & End of Press UV Curing System | Grafik Machinery',
+        'sheet-stacker':        'Automatic Sheet Stacker for Coating Lines | Grafik Machinery',
       };
       return {
         page: 'product-detail',
@@ -1152,6 +1413,7 @@ function App({ initialPath = null }) {
               <div className="container hero-container-rel">
                 <div className="hero-overlay-content">
                   <div className="hero-text-panel">
+                    <span className="hero-eyebrow">UV Curing · LED UV · Carton Folder Gluers</span>
                     <h1 className="hero-headline">
                       Coating and Curing Systems for printing, finishing and converting applications
                     </h1>
@@ -1221,7 +1483,7 @@ function App({ initialPath = null }) {
                         style={{ textDecoration: 'none', color: 'inherit' }}
                       >
                         <div className="product-card-image-box">
-                          <img src={product.image} alt={product.name} className="product-card-img" />
+                          <img src={product.image} alt={product.imageAlt || product.name} className="product-card-img" />
                         </div>
                         <div className="product-card-body">
                           <h3 className="product-card-title">{product.name}</h3>
@@ -1481,7 +1743,7 @@ function App({ initialPath = null }) {
                       style={{ textDecoration: 'none', color: 'inherit' }}
                     >
                       <div className="product-card-image-box">
-                        <img src={product.image} alt={product.name} className="product-card-img" />
+                        <img src={product.image} alt={product.imageAlt || product.name} className="product-card-img" />
                       </div>
                       <div className="product-card-body">
                         <h3 className="product-card-title">{product.name}</h3>
@@ -1567,15 +1829,15 @@ function App({ initialPath = null }) {
                       <div className="photo-wm-wrap">
                         <img 
                           src={product.image} 
-                          alt={product.name} 
+                          alt={product.imageAlt || product.name} 
                           className="product-detail-main-img"
                         />
                       </div>
                       
                       {/* Secondary thumb gallery to show working visual assets */}
                       <div className="product-detail-thumbs">
-                        <img src="/hero.jpg" alt="UV drying" className="product-detail-thumb active" />
-                        <img src="/carton_gluer.jpg" alt="Gluer unit" className="product-detail-thumb" />
+                        <img src="/hero.jpg" alt={`${product.name} in industrial printing operation`} className="product-detail-thumb active" />
+                        <img src="/carton_gluer.jpg" alt={`${product.name} precision finishing unit`} className="product-detail-thumb" />
                         <div style={{ backgroundColor: 'var(--neutral-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '4px', border: '1px solid var(--border-light)' }}>
                           <span style={{ fontSize: '0.75rem', fontWeight: '700', color: 'var(--primary-navy)' }}>SPEC SHEET</span>
                         </div>
@@ -1629,6 +1891,80 @@ function App({ initialPath = null }) {
                         </a>
                       </div>
                     </div>
+                  </div>
+
+                  {/* Applications, Advantages, FAQs & Related Machinery */}
+                  <div className="product-seo-sections">
+                    <div className="product-seo-grid">
+                      {product.applications && product.applications.length > 0 && (
+                        <div className="product-seo-card">
+                          <h2 className="product-seo-heading">Applications &amp; Compatible Substrates</h2>
+                          <div className="product-app-tags">
+                            {product.applications.map((app) => (
+                              <span key={app} className="product-app-tag">{app}</span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {product.highlights && product.highlights.length > 0 && (
+                        <div className="product-seo-card">
+                          <h2 className="product-seo-heading">Key Engineering Advantages</h2>
+                          <ul className="product-highlights-list">
+                            {product.highlights.map((item) => (
+                              <li key={item}>
+                                <Check size={16} className="product-highlight-check" />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+
+                    {product.faqs && product.faqs.length > 0 && (
+                      <div className="product-faq-section">
+                        <h2 className="product-seo-heading">Frequently Asked Questions</h2>
+                        <div className="product-faq-list">
+                          {product.faqs.map((faq) => (
+                            <details key={faq.q} className="product-faq-item">
+                              <summary className="product-faq-q">{faq.q}</summary>
+                              <p className="product-faq-a">{faq.a}</p>
+                            </details>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {product.relatedIds && product.relatedIds.length > 0 && (
+                      <div className="product-related-section">
+                        <h2 className="product-seo-heading">Related Machinery</h2>
+                        <div className="product-related-grid">
+                          {product.relatedIds
+                            .map((relId) => PRODUCTS.find((p) => p.id === relId))
+                            .filter(Boolean)
+                            .map((rel) => (
+                              <a
+                                key={rel.id}
+                                href={`/product/${rel.id}`}
+                                className="product-related-card"
+                                onClick={(e) => handleNavClick(e, `/product/${rel.id}`)}
+                              >
+                                <div className="product-related-img-wrap">
+                                  <img src={rel.image} alt={rel.imageAlt || rel.name} loading="lazy" />
+                                </div>
+                                <div className="product-related-body">
+                                  <h3>{rel.name}</h3>
+                                  <p>{rel.shortDesc}</p>
+                                  <span className="product-related-link">
+                                    View Specifications <ChevronRight size={14} />
+                                  </span>
+                                </div>
+                              </a>
+                            ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               );

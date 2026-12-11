@@ -14,57 +14,57 @@ const DEFAULT_IMAGE = `${BASE_URL}/grafik_logo_transparent.png`;
 // Per-product SEO data (titles, descriptions, images)
 const PRODUCT_META = {
   'uv-curing-systems': {
-    title: 'UV Curing Systems 250 to 1000 mm - Grafik Machinery',
-    desc:  'High-performance ultraviolet curing systems in sizes from 250 mm to 1000 mm for printing and packaging. Contact Grafik Machinery International for details.',
+    title: 'UV Curing Systems (250–1000 mm) Manufacturer | Grafik Machinery',
+    desc:  'Manufacturer of industrial UV curing systems (250 mm to 1000 mm) for printing, spot UV, and packaging lines in India. Request specs and pricing from Grafik Machinery.',
     image: `${BASE_URL}/product_uv_curing.jpg`,
     name:  'U.V. Curing Systems',
   },
   'led-uv-systems': {
-    title: 'LED UV Curing Systems - Grafik Machinery International',
-    desc:  'Eco-friendly, energy-efficient LED UV curing solutions for modern presses, with specifications. Contact Grafik Machinery International for details.',
+    title: 'LED UV Curing System for Offset Presses | Grafik Machinery',
+    desc:  'Energy-efficient 385nm/395nm LED UV curing systems for sheetfed offset press retrofits. Up to 70% power savings and 20,000+ hours lifespan. Contact Grafik Machinery.',
     image: `${BASE_URL}/product_led_uv.jpg`,
     name:  'LED UV Systems',
   },
   'carton-folding-gluing': {
-    title: 'Carton Folding and Gluing Machine - Grafik Machinery',
-    desc:  'Carton folding and gluing machine equipped with prefold and lock bottom attachments for versatile packaging lines. Contact Grafik Machinery International.',
+    title: 'Carton Folder Gluer & Pasting Machine | Grafik Machinery',
+    desc:  'High-speed carton folding and gluing machine (250 m/min) with prefold and lock-bottom attachments for mono-cartons and corrugated boxes. Request a quote.',
     image: `${BASE_URL}/product_carton_gluer.jpg`,
     name:  'Carton Folding and Gluing Machine',
   },
   'cache-cover-gluer': {
-    title: 'Cache Cover Folder Gluer Machine - Grafik Machinery',
-    desc:  'Specialized folding and pasting machine for passport, cache and folder jackets. Contact Grafik Machinery International for details.',
+    title: 'Cache Cover & Pocket Folder Gluer Machine | Grafik Machinery',
+    desc:  'Automated dual-fold cache cover folder gluer for passport jackets, pocket folders, and passbook covers with suction friction feeder. Built in New Delhi, India.',
     image: `${BASE_URL}/product_folder_gluer.jpg`,
     name:  'Cache Cover Folder Gluer Machine',
   },
   'window-patching': {
-    title: 'Window Patching and Liner Carton Machine - Grafik',
-    desc:  'High-precision window film patching and liner carton machine for toy, cosmetic and food boxes. Contact Grafik Machinery International for details.',
+    title: 'Window Patching & Liner Carton Machine | Grafik Machinery',
+    desc:  'High-precision window patching machine (up to 8,000 sheets/hr) for PET, PVC, and OPP window films on cosmetic, toy, and food boxes. Get specs and quote.',
     image: `${BASE_URL}/carton_gluer.jpg`,
     name:  'Window Patching and Liner Carton Machine',
   },
   'roller-coater': {
-    title: 'Roller Coater for UV and Aqueous Varnish - Grafik',
-    desc:  'High-speed automated roller coater for UV and aqueous varnish, for full sheet gloss. Contact Grafik Machinery International for details.',
-    image: `${BASE_URL}/hero.jpg`,
+    title: 'Roller Coater for UV & Aqueous Varnish | Grafik Machinery',
+    desc:  'Automated 750 mm / 1000 mm roller coater for full-sheet UV and aqueous varnish coating up to 4,000 sheets/hour. Manufactured by Grafik Machinery International.',
+    image: `${BASE_URL}/gallery/press-roller-coating-unit-electric-drive.jpg`,
     name:  'Roller Coater for UV and Aqueous Varnish',
   },
   'print-plus-coat': {
-    title: 'Print Plus Coat Coating System - Grafik Machinery',
-    desc:  'Inline coating attachment that adds coating capability directly to existing offset presses. Contact Grafik Machinery International for details.',
-    image: `${BASE_URL}/hero.jpg`,
+    title: 'Print Plus Coat Inline Offset Coating System | Grafik Machinery',
+    desc:  'Inline offset press coating retrofit for Heidelberg, Komori, Planeta, and Adast presses with zero extra floor footprint. Contact Grafik Machinery International.',
+    image: `${BASE_URL}/gallery/offset-press-roller-tower-motor-attachment.jpg`,
     name:  'Print Plus Coat \u2013 Coating System',
   },
   'interdeck-uv': {
-    title: 'Interdeck and End of Press UV Curing - Grafik',
-    desc:  'Flexible interdeck and end of press UV curing systems for multicolor, high-speed offset setups. Contact Grafik Machinery International for details.',
-    image: `${BASE_URL}/hero.jpg`,
+    title: 'Interdeck & End of Press UV Curing System | Grafik Machinery',
+    desc:  'Multicolor offset interdeck and end-of-press UV curing systems with water-cooled pneumatic shutters and PLC touchscreen control for MetPET, foil, and plastics.',
+    image: `${BASE_URL}/gallery/interdeck-uv-cassette-housing-installation.jpg`,
     name:  'Interdeck/End of Press UV Curing System',
   },
   'sheet-stacker': {
-    title: 'Automatic Sheet Stacker - Grafik Machinery International',
-    desc:  'High-speed automatic sheet stacker that organizes sheets directly at the end of coating runs. Contact Grafik Machinery International for details.',
-    image: `${BASE_URL}/hero.jpg`,
+    title: 'Automatic Sheet Stacker for Coating Lines | Grafik Machinery',
+    desc:  'Auto-synchronized automatic sheet stacker (up to 800 x 1020 mm) with sheet deceleration and side joggers for UV coating and varnishing lines.',
+    image: `${BASE_URL}/gallery/grafik-uv-curing-conveyor-control-console.jpg`,
     name:  'Automatic Sheet Stacker',
   },
 };
@@ -185,11 +185,11 @@ async function prerender() {
       `    <meta name="twitter:image"       content="${meta.image}" />`,
     ].join('\n');
 
-    // ── 4. Schema.org JSON-LD ─────────────────────────────────────────────
-    let schemaObj = null;
+    // ── 4. Schema.org JSON-LD (Organization, Product, BreadcrumbList, FAQPage) ──
+    const schemas = [];
 
     if (route === '/') {
-      schemaObj = {
+      schemas.push({
         '@context': 'https://schema.org',
         '@type': 'Organization',
         'name': 'Grafik Machinery International',
@@ -211,12 +211,13 @@ async function prerender() {
           'https://www.youtube.com/@grafikmachinery',
           'https://www.linkedin.com/in/kanishk-jain-43787236/'
         ]
-      };
+      });
     } else if (route.startsWith('/product/')) {
       const slug = route.replace('/product/', '');
       const pm = PRODUCT_META[slug];
+      const productObj = PRODUCTS.find((p) => p.id === slug);
       if (pm) {
-        schemaObj = {
+        schemas.push({
           '@context': 'https://schema.org',
           '@type': 'Product',
           'name': pm.name,
@@ -232,13 +233,55 @@ async function prerender() {
             'priceCurrency': 'INR',
             'seller': { '@type': 'Organization', 'name': 'Grafik Machinery International' }
           }
-        };
+        });
+
+        schemas.push({
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          'itemListElement': [
+            { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${BASE_URL}/` },
+            { '@type': 'ListItem', 'position': 2, 'name': 'Products', 'item': `${BASE_URL}/products` },
+            { '@type': 'ListItem', 'position': 3, 'name': pm.name, 'item': canonicalUrl }
+          ]
+        });
+
+        if (productObj?.faqs?.length) {
+          schemas.push({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            'mainEntity': productObj.faqs.map((faq) => ({
+              '@type': 'Question',
+              'name': faq.q,
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': faq.a
+              }
+            }))
+          });
+        }
+      }
+    } else if (route !== '/404') {
+      const pageLabelMap = {
+        '/about': 'About Us',
+        '/products': 'Products',
+        '/gallery': 'Gallery',
+        '/contact': 'Contact Us'
+      };
+      if (pageLabelMap[route]) {
+        schemas.push({
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          'itemListElement': [
+            { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${BASE_URL}/` },
+            { '@type': 'ListItem', 'position': 2, 'name': pageLabelMap[route], 'item': canonicalUrl }
+          ]
+        });
       }
     }
 
-    const schemaBlock = schemaObj
-      ? `\n    <script type="application/ld+json">\n${JSON.stringify(schemaObj, null, 6)}\n    </script>`
-      : '';
+    const schemaBlock = schemas
+      .map((obj) => `\n    <script type="application/ld+json">\n${JSON.stringify(obj, null, 6)}\n    </script>`)
+      .join('');
 
     // ── 5. Canonical ──────────────────────────────────────────────────────
     const canonicalTag = `\n    <link rel="canonical" href="${canonicalUrl}" />`;
